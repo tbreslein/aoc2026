@@ -1,5 +1,8 @@
+(import ./days/day01 :as d1)
+
 (defn main [_ day]
   (if (nil? day)
     (print "usage: janet.main <day>")
-    (let [mod (require (string "./days/day" day))]
-      ((mod 'main)))))
+    (case day
+      "1" (d1/run "inputs/01.txt")
+      (print "invalid day"))))

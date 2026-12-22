@@ -1,5 +1,5 @@
 {
-  description = "Janet dev shell";
+  description = "Haskell development environment for Advent of Code 2026";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
@@ -12,7 +12,14 @@
     {
       devShells = forAllSystems (pkgs: {
         default = pkgs.mkShell {
-          packages = with pkgs; [ janet jpm ];
+          packages = with pkgs; [
+            cabal-install
+            ghc
+            ghcid
+            haskell-language-server
+            hlint
+            ormolu
+          ];
         };
       });
     };
